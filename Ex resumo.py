@@ -20,6 +20,8 @@ class Turma:
             if self.notas[i] > self.notas[melhor_indice]:
                 melhor_indice = i
         return self.alunos[melhor_indice]
+        # indice = self.notas.index(max(self.notas))
+        # return self.alunos[indice]
  
     def exibir_turma(self):
         print(f"Turma: {self.turma}")
