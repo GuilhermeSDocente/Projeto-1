@@ -15,8 +15,11 @@ class Turma:
             return sum(self.notas) / len(self.notas)
  
     def melhor_aluno(self):
-        indice = self.notas.index(max(self.notas))
-        return self.alunos[indice]
+        melhor_indice = 0
+        for i in range(1, len(self.notas)):
+            if self.notas[i] > self.notas[melhor_indice]:
+                melhor_indice = i
+        return self.alunos[melhor_indice]
  
     def exibir_turma(self):
         print(f"Turma: {self.turma}")
