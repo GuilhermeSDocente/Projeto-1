@@ -1,9 +1,16 @@
 class Turma:
     def __init__(self, turma):
-        self.turma = turma
+        self.__turma = ""
+        self.set_turma(turma)
         self.alunos = []
         self.notas = []
- 
+
+    def set_turma(self,turma):
+        if len(turma) > 2 and len(turma) < 100:
+            self.__turma = turma
+        else:
+            print("Nome fora do escopo, operação cancelada")
+
     def adicionar_aluno(self, nome, nota):
         self.alunos.append(nome)
         self.notas.append(nota)
@@ -24,6 +31,6 @@ class Turma:
         # return self.alunos[indice]
  
     def exibir_turma(self):
-        print(f"Turma: {self.turma}")
+        print(f"Turma: {self.__turma}")
         for i in range(len(self.alunos)):
             print(f"  {self.alunos[i]} — Nota: {self.notas[i]:.1f}")
