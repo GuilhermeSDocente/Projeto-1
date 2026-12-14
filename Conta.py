@@ -46,7 +46,7 @@ class ContaCorrente(conta):
         else:
             print("Limite inválido(deve ser >= 0)")
 
-    def set_saldo(self, saldo):
+    def set_novo_saldo(self, saldo):
         if saldo >= -self.__limite:
             self._conta__saldo = saldo
         else:
@@ -54,7 +54,7 @@ class ContaCorrente(conta):
 
     def sacar(self, valor):
         if (self.get_saldo() + self.get_limite()) >= valor:
-            self.set_saldo(self.get_saldo() - valor)
+            self.set_novo_saldo(self.get_saldo() - valor)
         else:
             print("Valor inválido(A conta não pode ultrapassar o total + limite)")
 
