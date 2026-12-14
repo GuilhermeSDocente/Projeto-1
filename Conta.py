@@ -33,9 +33,10 @@ class conta:
 
 class ContaCorrente(conta):
     def __init__(self, titular, saldo, limite):
-        super().__init__(titular, saldo)
         self.__limite = 0.0
-        self.set_limite(limite)
+        self.set_limite(limite)        
+        super().__init__(titular, saldo)
+    
 
     def get_limite(self): return self.__limite
 
@@ -45,11 +46,17 @@ class ContaCorrente(conta):
         else:
             print("Limite inválido(deve ser >= 0)")
 
+    def set_saldo(self, saldo):
+        if saldo >= -self.__limite:
+            self._conta__saldo = saldo
+        else:
+            print("Saldo inválido(deve ser >= 0)")
+
     def sacar(self, valor):
         if (self.get_saldo() + self.get_limite()) >= valor:
             self.set_saldo(self.get_saldo() - valor)
         else:
-            print("Valor inválido(deve estar dentro do limite)")
+            print("Valor inválido(A conta não pode ultrapassar o total + limite)")
 
     def extrato(self):
         super().extrato()
